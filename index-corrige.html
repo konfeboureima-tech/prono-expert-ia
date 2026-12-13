@@ -224,7 +224,7 @@ async function loadPayments(){
  const box=document.getElementById('paymentsAdmin');
  if(!box)return;
  box.textContent='Chargement...';
- const {data,error}=await db.from('payments').select('id,user_id,subscriptions_id,amount,method,status,create_at').order('create_at',{ascending:false}).limit(50);
+ const {data,error}=await db.from('payments').select('id,user_id,subscription_id,amount,method,status,created_at').order('created_at',{ascending:false}).limit(50);
  if(error){box.textContent='Impossible de charger les paiements : '+error.message;return}
  if(!data||!data.length){box.textContent='Aucun paiement enregistré.';return}
  const ids=[...new Set(data.map(x=>x.user_id).filter(Boolean))];
@@ -237,7 +237,7 @@ async function loadSubscriptions(){
  const box=document.getElementById('subscriptionsAdmin');
  if(!box)return;
  box.textContent='Chargement...';
- const {data,error}=await db.from('subscriptions').select('id,user_id,plan,amount,starts_at,expires_at,status,create_at').order('create_at',{ascending:false}).limit(50);
+ const {data,error}=await db.from('subscriptions').select('id,user_id,plan,amount,starts_at,expires_at,status,created_at').order('created_at',{ascending:false}).limit(50);
  if(error){box.textContent='Impossible de charger les abonnements : '+error.message;return}
  if(!data||!data.length){box.textContent='Aucun abonnement enregistré.';return}
  const ids=[...new Set(data.map(x=>x.user_id).filter(Boolean))];
